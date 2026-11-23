@@ -7,7 +7,7 @@ from pydantic import BaseModel, Field
 
 from .. import speech_hooks
 
-log = logging.getLogger("onkiosk.speech")
+log = logging.getLogger("uvicorn.error")
 router = APIRouter(prefix="/api", tags=["speech"])
 
 _MAX_AUDIO_BYTES = 16 * 1024 * 1024
@@ -42,8 +42,9 @@ async def post_stt(request: Request):
         return _err(400, "BAD_AUDIO", str(e))
 
     log.info(
-        "[STT] speech_detected=%s text=%r latency_ms=%s",
+        "[STT] speech=%s raw=%r norm=%r latency_ms=%s",
         r.get("speech_detected"),
+        r.get("raw_text"),
         r.get("text"),
         r.get("stt_latency_ms"),
     )

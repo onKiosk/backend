@@ -132,46 +132,68 @@ _STT_REPLACEMENTS: list[tuple[str, str]] = [
 
 # SenseVoice 한국어 두음법칙(ㄹ->ㄴ) 및 연음으로 인한 외래어·옵션 왜곡 보정
 _STT_REGEX_REPLACEMENTS: list[tuple[re.Pattern[str], str]] = [
-    (re.compile(r"[레네내]\s*[귤글길]\s*[러로]"), "레귤러"),
+    (re.compile(r"[레네내래]\s*[귤글길굴규구기그]\s*[러로라]"), "레귤러"),
+    (re.compile(r"따\s*[뜻듯]\s*하?\s*하\s*게"), "따뜻하게"),
+    (re.compile(r"차\s*갑\s*[게계대]|[창차]\s*악\s*[게계대]"), "차갑게"),
+    (
+        re.compile(
+            r"(따뜻하게|차갑게|아이스|핫)\s+(?:하지|라)(?=\s*(?:주세요|주|요|로|할게|원|한|두|$|[.,?!]))"
+        ),
+        r"\1 라지",
+    ),
     (re.compile(r"(?<![가-힣])(?:나지지|낮지|나지)\s*[요오]"), "라지요"),
     (re.compile(r"(?<![가-힣])(?:낮|나지?)\s*으로"), "라지로"),
     (re.compile(r"(?<![가-힣])(?:낮이|낮지|나지)(?=\s*(?:주세요|주|요|로|할게|원|한|두|$|[.,?!]))"), "라지"),
-    (re.compile(r"[바다마]\s*닐\s*[라나]\s*(?:[라나]\s*)?[떼때]"), "바닐라라떼"),
-    (re.compile(r"카\s*[푸프포]\s*치\s*노"), "카푸치노"),
-    (re.compile(r"카\s*[페피]\s*(?:모\s*카|목\s*아)"), "카페모카"),
+    (re.compile(r"[바다마파]\s*닐\s*[라나랄날]\s*(?:[라나]\s*)?[떼때대데]"), "바닐라라떼"),
+    (re.compile(r"[바다마파]\s*닐\s*[라나랄날]\s*(?:알\s*았|아\s*랐|알\s*아|았|어)\s*[떼때대데]"), "바닐라라떼"),
+    (re.compile(r"(?:녹\s*)?녹\s*차\s*(?:라|나|아|았|알|낮)\s*[떼때대데]"), "녹차라떼"),
+    (re.compile(r"(카페|초코|고구마|딸기)\s*(?:라|나|았|알)\s*[떼때대데]"), r"\1라떼"),
+    (re.compile(r"[카파]\s*[푸프포파]\s*치\s*노"), "카푸치노"),
+    (re.compile(r"(?<![가-힣])치\s*노(?=\s*(?:하나|한|두|세|주세요|주|요|뜨거|따뜻|아이스|레귤|라지|$|[.,?!]))"), "카푸치노"),
+    (re.compile(r"카\s*[페피테]\s*(?:모\s*카|목\s*아)"), "카페모카"),
+    (re.compile(r"(?<![가-힣])[페피테]\s*(?:모\s*카|목\s*아)"), "카페모카"),
     (
         re.compile(
-            r"[콜골홀]드\s*(?:블\s*루|브\s*루|부\s*루|브\s*르|부\s*르|두\s*루|두\s*르|브\s*로|부\s*로|으\s*로|으\s*루|뷰|부|브|보)"
+            r"[콜골홀][드트]\s*(?:블\s*루|브\s*루|부\s*루|브\s*르|부\s*르|두\s*루|두\s*르|브\s*로|부\s*로|으\s*로|으\s*루|뷰|부|브|보)"
         ),
         "콜드브루",
     ),
     (re.compile(r"[유요]\s*자\s*차"), "유자차"),
     (re.compile(r"대\s*추\s*차"), "대추차"),
     (re.compile(r"대\s*추(?!\s*차)(?=\s*(?:하나|한|두|세|주세요|주|요|뜨거|따뜻|아이스|레귤|라지|$|[.,?!]))"), "대추차"),
-    (re.compile(r"[캐케카테게]\s*모\s*마\s*일"), "캐모마일"),
+    (re.compile(r"[캐케카테게]\s*[모머]\s*마\s*일"), "캐모마일"),
     (re.compile(r"얼\s*그\s*(?:레\s*이|에)"), "얼그레이"),
     (re.compile(r"복\s*숭\s*아\s*아\s*이\s*(?:스\s*티|스\s*트|티)"), "복숭아 아이스티"),
     (re.compile(r"(?<![가-힣])아\s*이\s*(?:스\s*티|스\s*트|티)(?=\s*(?:하나|한|두|세|주세요|주|요|추가|레귤|라지|얼음|시럽|빼|$|[.,?!]))"), "아이스티"),
-    (re.compile(r"자\s*몽\s*(?:[헤에]\s*이\s*[드으]|에\s*이(?=\s*(?:하나|한|두|세|주세요|주|요|추가|레귤|라지|얼음|시럽|빼|$|[.,?!])))"), "자몽에이드"),
+    (re.compile(r"[자차]\s*몽\s*(?:[헤에]\s*이\s*[드으]|에\s*이(?=\s*(?:하나|한|두|세|주세요|주|요|추가|레귤|라지|얼음|시럽|빼|$|[.,?!])))"), "자몽에이드"),
     (re.compile(r"청\s*포\s*도\s*(?:[헤에]\s*이\s*[드으]|에\s*이(?=\s*(?:하나|한|두|세|주세요|주|요|추가|레귤|라지|얼음|시럽|빼|$|[.,?!])))"), "청포도에이드"),
     (re.compile(r"(?:[레네내]\s*[모몬]\s*[헤에]?\s*이\s*[드으]|[레네내]\s*모\s*네\s*이\s*[드으])"), "레몬에이드"),
+    (re.compile(r"[치체]\s*즈\s*케\s*이\s*크"), "치즈케이크"),
     (re.compile(r"[티키]\s*라\s*미\s*[수슈]"), "티라미수"),
     (re.compile(r"초\s*코\s*쿠(?!\s*키)(?=\s*(?:하나|한|두|세|주세요|주|요|빼|추가|$|[.,?!]))"), "초코쿠키"),
-    (re.compile(r"(?:[베배]\s*[이익]|데\s*[이익])\s*[글을]"), "베이글"),
+    (re.compile(r"(?:[베배데테]\s*[이익])\s*[글을]"), "베이글"),
     (re.compile(r"플\s*레\s*[인잉]\s*(?:크\s*루\s*아\s*상|크\s*로\s*[와아]\s*상)"), "플레인크루아상"),
     (re.compile(r"크\s*로\s*[와아]\s*상"), "크루아상"),
     (re.compile(r"(?:나|낮|라)\s*[떼때]"), "라떼"),
     (re.compile(r"(카페|바닐라|초코|녹차|고구마|딸기)\s*라떼"), r"\1라떼"),
     (re.compile(r"아\s*이\s*수\s*로"), "아이스로"),
     (re.compile(r"아\s*이\s*[수사](?=\s*(?:주세요|요|로|할게|한|두|아메|카페|바닐|카푸|콜드|초코|녹차|고구|딸기|복숭|자몽|레몬|청포|$|[.,?!]))"), "아이스"),
+    (re.compile(r"(얼음\s*(?:양\s*)?(?:은\s*)?)만\s*[이히]"), r"\1많이"),
+    (re.compile(r"(얼음\s*양\s*(?:은\s*)?)아니"), r"\1많이"),
+    (re.compile(r"(얼음(?:\s*양)?(?:\s*은)?)\s*[적작섞석]\s*[게개]"), r"\1 적게"),
+    (re.compile(r"연\s*하\s*하\s*게|연\s*[아화]\s*게"), "연하게"),
+    (re.compile(r"[고코]\s*[대데]\s*비\s*[모보]\s*드"), "고대비 모드"),
+    (re.compile(r"[고코]\s*[대데]\s*비"), "고대비"),
+    (re.compile(r"(고대비|하단|음성|기본)\s*보\s*드"), r"\1 모드"),
     (re.compile(r"샤\s*타\s*나\s*추가"), "샷 하나 추가"),
     (re.compile(r"(?<![가-힣])[샤셔사차샷]\s*츠가"), "샷 추가"),
     (re.compile(r"[샤셔]\s*추(?:가|(?=$|[.,?!\s]))"), " 샷 추가"),
     (re.compile(r"(?<![가-힣])[사차삿삭샷]\s*추(?:가|(?=$|[.,?!\s]))"), "샷 추가"),
     (re.compile(r"(?<![가-힣])[샤셔](?=\s*(?:추가|하나|한\s*개|두\s*개|넣|주|$|[.,?!]))"), "샷"),
-    (re.compile(r"실\s*업\s*추(?=[.,?!\s]|$)"), "시럽 추가"),
-    (re.compile(r"실\s*업"), "시럽"),
+    (re.compile(r"(?:시\s*럽|실\s*업|시\s*업|실\s*럽|시\s*합)\s*추(?:가|(?=$|[.,?!\s]))"), "시럽 추가"),
+    (re.compile(r"실\s*업|시\s*업|실\s*럽|시\s*합"), "시럽"),
     (re.compile(r"오\s*토(?=\s*(?:우유|밀크))"), "오트"),
+    (re.compile(r"우유\s*(?:변\s*경\s*경|병\s*령|변\s*령)"), "우유 변경"),
     (re.compile(r"우유\s*변(?=[.,?!\s]|$)"), "우유 변경"),
 ]
 
@@ -250,13 +272,16 @@ def normalize_tts_korean(text: str) -> str:
 def normalize_stt_korean(text: str) -> str:
     """STT 결과에서 메뉴·긍정 응답의 띄어쓰기 분리, 두음법칙(ㄹ->ㄴ) 및 발음 변이를 보정한다."""
     s = re.sub(r"\s+", " ", (text or "")).strip()
-    if not s:
-        return s
+    if not s or re.fullmatch(r"[\s.,?!~·…]+", s) or re.fullmatch(r"[아어으][\s.,?!~·…]*", s):
+        return ""
     for src, dst in _STT_REPLACEMENTS:
         s = s.replace(src, dst)
     for pattern, repl in _STT_REGEX_REPLACEMENTS:
         s = pattern.sub(repl, s)
-    return re.sub(r"\s+", " ", s).strip()
+    s = re.sub(r"\s+", " ", s).strip()
+    if not s or re.fullmatch(r"[\s.,?!~·…]+", s):
+        return ""
+    return s
 
 
 def _norm_cache_key(text: str) -> str:
@@ -470,8 +495,9 @@ def transcribe(audio_bytes: bytes) -> dict[str, Any]:
     except _se.SpeechEngineError as e:
         raise BadAudioInput(str(e)) from e
 
-    fixed = normalize_stt_korean(res.get("text", ""))
-    return {**res, "text": fixed, "speech_detected": bool(fixed)}
+    raw_text = res.get("text", "")
+    fixed = normalize_stt_korean(raw_text)
+    return {**res, "raw_text": raw_text, "text": fixed, "speech_detected": bool(fixed)}
 
 
 def synthesize(text: str, speed: float = 1.0) -> dict[str, Any]:
